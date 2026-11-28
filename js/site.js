@@ -63,47 +63,42 @@ var POXIT = {
     } else { start(); }
   }
 
-  // ---------- Price calculator ----------
-  var TIER = { classic: 90, gold: 105, platinum: 110, black: 140 };
-  var SVC = {
-    flake: { tiers: true, min: 1800, spread: 1.41, epoxy: true },
-    quartz: { tiers: true, min: 1800, spread: 1.41, epoxy: true },
-    metallic: { rate: 140, min: 1800, spread: 1.41, epoxy: true },
-    grind: { rate: 85, min: 450, spread: 1.41 },
-    nextday: { rate: 35, min: 300, spread: 1.25 },
-    tinted: { rate: 30, min: 0, spread: 1.3 },
-    pressure: { rate: 0, min: 250, spread: 1.25, pressure: true },
-    crack: { rate: 40, min: 0, spread: 1.5, metres: true }
+  // ---------- Ballpark calculator (shows a total range only, never rates) ----------
+  var CALC = {
+    epoxy:    { rate: 90, min: 1800, spread: 1.41, presets: true, quote: "Epoxy flake floor" },
+    grind:    { rate: 85, min: 450, spread: 1.41, quote: "Grind and seal" },
+    sealing:  { rate: 20, high: 35, min: 300, spread: 1.1, quote: "Tinted or clear sealing" },
+    pressure: { pressure: true, min: 250, spread: 1.25, quote: "Pressure cleaning" },
+    metallic: { inspect: true, quote: "Metallic epoxy", msg: "Every metallic floor is one of a kind, so Dom prices it on site." },
+    repairs:  { inspect: true, quote: "Concrete or crack repairs", msg: "Repairs depend on what we find, so Dom prices them on site." }
   };
   function up10(n) { return Math.ceil(n / 10) * 10; }
   function money(n) { return "$" + n.toLocaleString("en-AU"); }
   var calc = d.getElementById("calc");
   if (calc) {
     var $ = function (id) { return d.getElementById(id); };
-    var svcSel = $("c-service"), tierSel = $("c-tier"), area = $("c-area"), w10 = $("c-w10");
-    if (calc.dataset.default) svcSel.value = calc.dataset.default;
+    var svcSel = $("c-service"), area = $("c-area");
+    if (calc.dataset.default && CALC[calc.dataset.default]) svcSel.value = calc.dataset.default;
     var run = function () {
-      var k = svcSel.value, s = SVC[k];
-      $("c-tier-wrap").style.display = s.tiers ? "" : "none";
-      $("c-loc-wrap").style.display = s.epoxy ? "" : "none";
-      $("c-presets").style.display = s.metres ? "none" : "";
-      $("c-area-label").textContent = s.metres ? "Length of cracks in metres" : "Size in m²";
-      $("c-size-legend").textContent = s.metres ? "3. How many metres of cracks?" : "3. How big is it?";
-      var loc = (calc.querySelector('input[name="loc"]:checked') || {}).value || "internal";
-      var canW10 = s.epoxy && loc === "internal";
-      $("c-w10-wrap").style.display = canW10 ? "flex" : "none";
-      var a = Math.max(0, parseFloat(area.value) || 0);
-      var base;
-      if (s.pressure) base = a <= 100 ? a * 8 : 800 + (a - 100) * 6;
-      else base = a * (s.tiers ? TIER[tierSel.value] : s.rate);
-      base = Math.max(base, s.min);
-      if (canW10 && w10.checked) base *= 1.10;
-      var low = up10(base * 1.1), high = up10(base * 1.1 * s.spread);
-      $("c-out").textContent = money(low) + " to " + money(high);
-      var q = new URLSearchParams({ service: k, area: String(a), est: money(low) + " to " + money(high) + " incl GST" });
-      if (s.tiers) q.set("tier", tierSel.value);
-      if (s.epoxy) q.set("loc", loc);
-      if (canW10 && w10.checked) q.set("w10", "1");
+      var k = svcSel.value, s = CALC[k], a = Math.max(0, parseFloat(area.value) || 0);
+      $("c-size-wrap").style.display = s.inspect ? "none" : "";
+      $("c-presets").style.display = s.presets ? "" : "none";
+      var q = new URLSearchParams({ service: k });
+      if (s.inspect) {
+        $("c-lead").textContent = s.msg;
+        $("c-out").textContent = "Quoted on inspection";
+        $("c-gst").textContent = "";
+      } else {
+        var lo, hi;
+        if (s.pressure) { lo = a <= 100 ? a * 8 : 800 + (a - 100) * 6; lo = Math.max(lo, s.min); hi = lo * s.spread; }
+        else { lo = Math.max(a * s.rate, s.min); hi = Math.max(a * (s.high || s.rate), s.min) * s.spread; }
+        lo = up10(lo * 1.1); hi = up10(hi * 1.1);
+        var garage = s.presets && a >= 30 && a <= 45;
+        $("c-lead").textContent = garage ? "Most double garages land between" : "Ballpark for about " + a + " m²:";
+        $("c-out").textContent = money(lo) + (garage ? " and " : " to ") + money(hi);
+        $("c-gst").textContent = "including GST";
+        q.set("area", String(a)); q.set("est", money(lo) + " to " + money(hi) + " incl GST");
+      }
       $("c-go").href = "/quote/?" + q.toString();
     };
     calc.addEventListener("input", function (e) {
@@ -128,27 +123,13 @@ var POXIT = {
       cur = i;
       if (i > 0) { var t = form.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo(0, t); }
     };
-    var MAP = { flake: "Epoxy flake floor", quartz: "Quartz floor", metallic: "Metallic epoxy", grind: "Grind and seal", nextday: "Tinted or clear sealing", tinted: "Tinted or clear sealing", pressure: "Pressure cleaning", crack: "Concrete or crack repairs" };
-    var TN = { classic: "Classic", gold: "Gold", platinum: "Platinum", black: "Black Label" };
+    var MAP = { epoxy: "Epoxy flake floor", flake: "Epoxy flake floor", quartz: "Quartz floor", metallic: "Metallic epoxy", grind: "Grind and seal", sealing: "Tinted or clear sealing", nextday: "Tinted or clear sealing", tinted: "Tinted or clear sealing", pressure: "Pressure cleaning", repairs: "Concrete or crack repairs", crack: "Concrete or crack repairs" };
     var p = new URLSearchParams(location.search);
     if (p.get("service") && MAP[p.get("service")]) {
       var r = form.querySelector('input[name="service"][value="' + MAP[p.get("service")] + '"]'); if (r) r.checked = true;
     }
-    if (p.get("tier") && TN[p.get("tier")]) {
-      var opt = Array.prototype.find.call(form.querySelectorAll("#q-tier option"), function (o) { return o.value === TN[p.get("tier")]; });
-      if (opt) opt.selected = true;
-    }
     if (p.get("area")) d.getElementById("q-area").value = p.get("area");
-    if (p.get("loc")) { var l = form.querySelector('input[name="location"][value="' + (p.get("loc") === "internal" ? "Inside" : "Outside") + '"]'); if (l) l.checked = true; }
-    if (p.get("w10")) d.getElementById("q-w10").checked = true;
     if (p.get("est")) d.getElementById("q-est").value = p.get("est");
-
-    var tierWrap = d.getElementById("q-tier-wrap");
-    var syncTier = function () {
-      var v = (form.querySelector('input[name="service"]:checked') || {}).value || "";
-      tierWrap.style.display = (v === "Epoxy flake floor" || v === "Quartz floor") ? "" : "none";
-    };
-    form.addEventListener("change", syncTier); syncTier();
 
     var err = function (n, msg) { var e = form.querySelector('[data-err="' + n + '"]'); if (e) e.textContent = msg || ""; };
     var valid = function (i) {
