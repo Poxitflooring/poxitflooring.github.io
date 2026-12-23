@@ -36,28 +36,65 @@ var POXIT = {
     else if (h.indexOf("sms:") === 0) track("text_click", { link_url: h, page_path: location.pathname });
   });
 
-  // ---------- Reviews widget (loads when you scroll near it, falls back to rating) ----------
+  // ---------- Google reviews widget (Elfsight) ----------
+  // Home page: short carousel in the hero. It loads on the first touch, scroll, key or mouse move,
+  // or 5 seconds after the page has finished, and a rating card holds its place until it is ready.
+  // Other pages: the full widget, loaded when you scroll near it.
   var rw = d.getElementById("reviews-widget");
   if (rw) {
     var fb = d.getElementById("reviews-fallback");
+    var compact = (" " + rw.className + " ").indexOf(" hrv-w ") > -1;
+    // The widget draws inside an open shadow root, so the short layout is a style tag added to that root.
+    var COMPACT_CSS = ".es-widget-title-container{display:none!important}.es-widget-background-wrapper{padding:0!important}.es-background-base{background:transparent!important;border-radius:0!important}.es-header-component-top{margin-bottom:14px!important}.es-header-container{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;padding:0!important;gap:12px!important;background:transparent!important;border-radius:0!important}.es-header-write-review-button-container{display:none!important}.es-header-rating .es-rating-value{font-size:24px!important;line-height:28px!important}.es-header-rating .es-rating-item{width:20px!important;height:20px!important}.es-header-info .es-icon-container{width:24px!important;height:24px!important}.es-review-background-container{padding:16px 18px 14px!important;height:198px!important;box-sizing:border-box!important;overflow:hidden!important}.es-review-author-block-container{margin-bottom:10px!important}.es-review-align-container{margin-left:0!important}.es-reviews-images-container{display:none!important}.es-carousel-container{gap:10px!important}.swiper-autoheight .swiper-wrapper{height:199px!important}";
     var started = false;
     var start = function () {
       if (started) return; started = true;
       var holder = d.createElement("div");
       holder.className = "elfsight-app-" + POXIT.ELFSIGHT_ID;
-      holder.setAttribute("data-elfsight-app-lazy", "");
       rw.appendChild(holder);
       var sc = d.createElement("script");
       sc.src = "https://elfsightcdn.com/platform.js"; sc.async = true;
       d.body.appendChild(sc);
-      var tries = 0;
+      var tries = 0, styled = 0;
       var check = setInterval(function () {
         tries++;
-        if (holder.offsetHeight > 120) { if (fb) fb.style.display = "none"; clearInterval(check); }
-        if (tries > 20) { clearInterval(check); if (holder.offsetHeight <= 120) rw.style.display = "none"; }
-      }, 500);
+        var h = holder.offsetHeight;
+        if (!compact) {
+          if (h > 120) { if (fb) fb.style.display = "none"; clearInterval(check); }
+          else if (tries > 240) { clearInterval(check); rw.style.display = "none"; }
+          return;
+        }
+        if (!styled) {
+          var root = holder.firstElementChild, sr = root && root.shadowRoot;
+          if (sr && sr.querySelector(".es-review-container")) {
+            var st = d.createElement("style");
+            st.textContent = COMPACT_CSS;
+            sr.appendChild(st);
+            styled = tries;
+            try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+          }
+        } else if (h > 150 && h < 300) {
+          rw.parentNode.className += " on";
+          clearInterval(check);
+          return;
+        }
+        // Never arrived, or did not come out short: keep the rating card, hide the widget
+        if (tries > 240 || (styled && tries - styled > 24)) { clearInterval(check); rw.style.display = "none"; }
+      }, 250);
     };
-    if ("IntersectionObserver" in window) {
+    if (compact) {
+      var evs = ["scroll", "touchstart", "pointerdown", "mousemove", "keydown"];
+      var fired = false;
+      var kick = function () {
+        if (fired) return; fired = true;
+        evs.forEach(function (ev) { window.removeEventListener(ev, kick); });
+        if (d.readyState === "complete") start();
+        else window.addEventListener("load", function () { setTimeout(start, 200); });
+      };
+      evs.forEach(function (ev) { window.addEventListener(ev, kick, { passive: true }); });
+      var idle = function () { setTimeout(kick, 5000); };
+      if (d.readyState === "complete") idle(); else window.addEventListener("load", idle);
+    } else if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { start(); io.disconnect(); } }, { rootMargin: "400px" });
       io.observe(rw);
     } else { start(); }

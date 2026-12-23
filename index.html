@@ -397,6 +397,28 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
 .step-ph{height:200px}
 .cp-plans{grid-template-columns:1fr;gap:16px;order:0}.cp-from .v{font-size:3.1rem}
 }
+
+/* round 4: Google reviews carousel in the hero */
+.hero-btns{margin-bottom:40px}
+.hero-rev{padding-top:26px;border-top:1px solid rgba(255,255,255,.07);scroll-margin-top:96px;min-width:0}
+.hrv{display:grid;min-height:257px}
+.hrv>*{grid-area:1/1;min-width:0}
+.hrv-w{height:257px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.hrv.on .hrv-w{height:auto;overflow:visible;opacity:1;pointer-events:auto}
+.hrv-fb{transition:opacity .3s ease,visibility 0s linear .3s}
+.hrv.on .hrv-fb{opacity:0;visibility:hidden;pointer-events:none}
+.hrv-top{display:flex;align-items:center;gap:10px;height:28px;margin-bottom:14px}
+.hrv-top .n{font-size:24px;font-weight:600;line-height:28px;color:#fff}
+.hrv-top .s{color:#f6b704;font-size:21px;letter-spacing:2px;line-height:1}
+.hrv-top .g{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--M);margin-left:2px}
+.hrv-card{display:flex;flex-direction:column;justify-content:center;gap:14px;height:198px;padding:16px 22px;border:1px solid var(--T);border-radius:8px;background:var(--K2);text-decoration:none;transition:background .3s}
+.hrv-card:hover{background:#151515}
+.hrv-card .q{font-size:1rem;line-height:1.45;color:#ddd}
+.hrv-card .go{font-size:.92rem;font-weight:500;color:var(--T)}
+@media(max-width:580px){
+.hero-btns{margin-bottom:34px}
+.hero-rev{padding-top:24px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://poxitflooring.com.au/#website", "url": "https://poxitflooring.com.au/", "name": "Poxit Flooring", "alternateName": ["Poxit", "poxitflooring.com.au"], "publisher": {"@id": "https://poxitflooring.com.au/#business"}}</script>
 </head>
@@ -451,10 +473,14 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
       </a>
       <a href="#gallery" class="btn btn-g">View Our Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </div>
-    <div class="hero-stats rv d4">
-      <a class="stat stat-g" href="#reviews"><div class="gst" aria-hidden="true">★★★★★</div><div class="n">5.0</div><div class="l">Google Rating</div></a>
-      <div class="stat"><div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="n">1 to 2 Day</div><div class="l">Turnarounds</div></div>
-      <div class="stat"><div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="n">Fully</div><div class="l">Insured</div></div>
+    <div class="hero-rev rv d4" id="reviews" role="region" aria-label="Google reviews">
+      <div class="hrv">
+        <div class="hrv-fb" id="reviews-fallback">
+          <div class="hrv-top"><span class="n">5.0</span><span class="s" aria-hidden="true">★★★★★</span><span class="g">Google Rating</span></div>
+          <a class="hrv-card" href="https://maps.google.com/?cid=16217239788610030572" target="_blank" rel="noopener"><span class="q">Every review is from a real Poxit client on Google.</span><span class="go">Read our Google reviews →</span></a>
+        </div>
+        <div class="hrv-w" id="reviews-widget"></div>
+      </div>
     </div>
   </div>
   <div class="hero-r">
@@ -757,15 +783,6 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section class="sec sec-g2" id="reviews">
-  <div class="ey rv">What Clients Say</div>
-  <h2 class="st rv d1">GOOGLE <span class="t">REVIEWS</span></h2>
-  <p class="ss rv d2">Read our latest 5 star reviews. <a href="https://maps.app.goo.gl/HNkzjUb8KDjGFu9n9" target="_blank" rel="noopener" style="color:var(--T);margin-left:6px;font-weight:500">Leave a review →</a></p>
-  <div id="reviews-widget" style="margin-top:40px;min-height:10px"></div>
-  <div id="reviews-fallback" class="gt" style="margin-top:20px;text-align:center"><div style="color:var(--T);font-size:1.6rem;letter-spacing:6px">★★★★★</div><h3>5.0 Stars on Google</h3><p>Every review is from a real Poxit client on Google.</p><a class="btn btn-t" style="margin-top:16px" href="https://maps.google.com/?cid=16217239788610030572" rel="noopener">Read Our Google Reviews</a></div>
-</section>
-
 <!-- SUBURBS -->
 <div class="sub-strip">
   <div class="ey">Areas We Service</div>
@@ -874,7 +891,7 @@ if(phoneVal){const dot=document.createElement('span');
   dot.innerHTML='<span style="width:7px;height:7px;background:#4ade80;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span>Typically responds within 1 hour';
   phoneVal.parentNode.appendChild(dot);}
 </script>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v=4" defer></script>
 <script>(function(){var g=document.querySelector(".sv-grid");if(!g||!window.matchMedia)return;var mq=window.matchMedia("(max-width:580px)");g.addEventListener("click",function(e){var c=e.target.closest(".svp");if(!c||!mq.matches||c.classList.contains("on"))return;e.preventDefault();var o=g.querySelector(".svp.on");if(o)o.classList.remove("on");c.classList.add("on");if(c.scrollIntoView)c.scrollIntoView({block:"nearest",behavior:"smooth"});});})();</script>
 <script>(function(){var b=document.getElementById("ba-more"),g=document.querySelector(".ba-grid");if(b&&g)b.addEventListener("click",function(){g.classList.add("all")});})();</script>
 </body>
