@@ -85,15 +85,18 @@ var POXIT = {
     if (compact) {
       var evs = ["scroll", "touchstart", "pointerdown", "mousemove", "keydown"];
       var fired = false;
+      // Runs fn once the page itself has finished loading, so the widget never competes with it
+      var whenLoaded = function (fn) {
+        if (d.readyState === "complete") { fn(); return; }
+        var t = setInterval(function () { if (d.readyState === "complete") { clearInterval(t); fn(); } }, 200);
+      };
       var kick = function () {
         if (fired) return; fired = true;
         evs.forEach(function (ev) { window.removeEventListener(ev, kick); });
-        if (d.readyState === "complete") start();
-        else window.addEventListener("load", function () { setTimeout(start, 200); });
+        whenLoaded(start);
       };
       evs.forEach(function (ev) { window.addEventListener(ev, kick, { passive: true }); });
-      var idle = function () { setTimeout(kick, 5000); };
-      if (d.readyState === "complete") idle(); else window.addEventListener("load", idle);
+      whenLoaded(function () { setTimeout(kick, 5000); });
     } else if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { start(); io.disconnect(); } }, { rootMargin: "400px" });
       io.observe(rw);
