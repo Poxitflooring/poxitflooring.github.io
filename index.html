@@ -331,6 +331,39 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
 .has-xm .hero,.has-xm main{padding-top:0}
 @media(max-width:960px){.xm{padding:14px 24px}}
 
+
+/* round 2, 23 Dec: stats row, service boxes with photos, process photos, shorter phone page */
+.hero-stats{gap:3px;padding-top:30px}
+.hero-stats .stat{flex:1 1 0;min-width:0;padding:16px 8px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(10,186,181,.16);text-decoration:none;justify-content:flex-end;transition:border-color .3s,background .3s}
+.hero-stats a.stat:hover{border-color:var(--T);background:rgba(10,186,181,.07)}
+.hero-stats .gst{color:#f6b704;font-size:1.2rem;letter-spacing:3px;line-height:1;margin-bottom:9px;white-space:nowrap}
+.hero-stats .sico{height:1.2rem;margin-bottom:9px;display:flex;align-items:center}
+.hero-stats .sico svg{width:22px;height:22px;color:var(--T)}
+.hero-stats .stat .n{font-size:2rem;white-space:nowrap}
+.sv-grid .svp{display:flex;flex-direction:column;justify-content:flex-end;min-height:310px;color:var(--W);text-decoration:none;isolation:isolate;background:var(--K)}
+.svp .sv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.svp::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,8,8,.24) 0%,rgba(8,8,8,.68) 46%,rgba(8,8,8,.95) 100%)}
+.svp:hover .sv-bg{transform:scale(1.06)}
+.svp .sc-n{position:absolute;top:20px;right:24px;margin:0;font-size:2.2rem;color:rgba(255,255,255,.32)}
+.svp p{color:#cfcfcf;margin-bottom:14px}
+.svp .tag{background:rgba(8,8,8,.45)}
+.svp .sc-more{margin-top:14px}
+.pr-grid .pc{display:flex;flex-direction:column}.pr-grid .pc>.btn{margin-top:auto}.pr-grid .pc>.pc-badge{align-self:flex-start}
+.step-ph{display:block;width:calc(100% + 60px);max-width:none;height:150px;margin:-38px -30px 26px;object-fit:cover;filter:brightness(.9)}
+.ps .step-arr{top:196px}
+@media(max-width:960px){.sv-grid .svp:first-child{grid-column:span 2}}
+@media(max-width:580px){
+.hero-stats .stat .n{font-size:1.45rem}.hero-stats .gst{font-size:.92rem;letter-spacing:2px}.hero-stats .stat{padding:14px 4px 12px}.hero-stats .stat .l{font-size:.58rem;letter-spacing:.08em}
+.sv-grid{grid-template-columns:1fr 1fr}
+.sv-grid .svp{min-height:168px;padding:16px 14px}
+.svp p,.svp .tags{display:none}
+.sv-grid .svp:first-child p{display:block;font-size:.78rem;margin-bottom:6px}
+.svp h3{font-size:1.12rem;margin-bottom:2px}
+.svp .sc-more{margin-top:6px;font-size:.6rem}
+.svp .sc-n{font-size:1.4rem;top:10px;right:12px}
+.gl-grid .gi:nth-child(n+11){display:none}
+.step-ph{height:132px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://poxitflooring.com.au/#website", "url": "https://poxitflooring.com.au/", "name": "Poxit Flooring", "alternateName": ["Poxit", "poxitflooring.com.au"], "publisher": {"@id": "https://poxitflooring.com.au/#business"}}</script>
 </head>
@@ -385,9 +418,9 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
       <a href="#gallery" class="btn btn-g">View Our Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </div>
     <div class="hero-stats rv d4">
-      <div class="stat"><div class="n">5★</div><div class="l">Google Rating</div></div>
-      <div class="stat"><div class="n">1 to 2 Day</div><div class="l">Turnarounds</div></div>
-      <div class="stat"><div class="n">Fully</div><div class="l">Insured</div></div>
+      <a class="stat stat-g" href="#reviews"><div class="gst" aria-hidden="true">★★★★★</div><div class="n">5.0</div><div class="l">Google Rating</div></a>
+      <div class="stat"><div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="n">1 to 2 Day</div><div class="l">Turnarounds</div></div>
+      <div class="stat"><div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="n">Fully</div><div class="l">Insured</div></div>
     </div>
   </div>
   <div class="hero-r">
@@ -397,8 +430,8 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
 </section>
 
 <div class="mq"><div class="mq-i">
-  <span>Epoxy Flake Systems</span><span class="dot">✦</span><span>Quartz Coatings</span><span class="dot">✦</span><span>Metallic Epoxy</span><span class="dot">✦</span><span>Polished Concrete</span><span class="dot">✦</span><span>Crack Repair</span><span class="dot">✦</span><span>Concrete Grinding</span><span class="dot">✦</span><span>1 to 2 Day Turnarounds</span><span class="dot">✦</span><span>5 Year Epoxy Warranty</span><span class="dot">✦</span><span>Same Day Response</span><span class="dot">✦</span><span>Gold Coast QLD</span><span class="dot">✦</span>
-  <span>Epoxy Flake Systems</span><span class="dot">✦</span><span>Quartz Coatings</span><span class="dot">✦</span><span>Metallic Epoxy</span><span class="dot">✦</span><span>Polished Concrete</span><span class="dot">✦</span><span>Crack Repair</span><span class="dot">✦</span><span>Concrete Grinding</span><span class="dot">✦</span><span>1 to 2 Day Turnarounds</span><span class="dot">✦</span><span>5 Year Epoxy Warranty</span><span class="dot">✦</span><span>Same Day Response</span><span class="dot">✦</span><span>Gold Coast QLD</span><span class="dot">✦</span>
+  <span>Epoxy Flake Floors</span><span class="dot">✦</span><span>Quartz Coatings</span><span class="dot">✦</span><span>Metallic Epoxy</span><span class="dot">✦</span><span>Solid Colour Epoxy</span><span class="dot">✦</span><span>Polished Concrete</span><span class="dot">✦</span><span>Grind and Seal</span><span class="dot">✦</span><span>Concrete and Stone Sealing</span><span class="dot">✦</span><span>Pressure Cleaning</span><span class="dot">✦</span><span>Crack Repair</span><span class="dot">✦</span><span>Concrete Grinding</span><span class="dot">✦</span>
+  <span>Epoxy Flake Floors</span><span class="dot">✦</span><span>Quartz Coatings</span><span class="dot">✦</span><span>Metallic Epoxy</span><span class="dot">✦</span><span>Solid Colour Epoxy</span><span class="dot">✦</span><span>Polished Concrete</span><span class="dot">✦</span><span>Grind and Seal</span><span class="dot">✦</span><span>Concrete and Stone Sealing</span><span class="dot">✦</span><span>Pressure Cleaning</span><span class="dot">✦</span><span>Crack Repair</span><span class="dot">✦</span><span>Concrete Grinding</span><span class="dot">✦</span>
 </div></div>
 
 <div class="tb">
@@ -419,14 +452,17 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
     <a href="/quote/" class="btn btn-t rv d2">Free Quote →</a>
   </div>
   <div class="sv-grid">
-    <div class="sc2 rv"><div class="sc-n">01</div><div class="sc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h3>Epoxy Flake Systems</h3><p>Full broadcast flake epoxy in a wide colour range, Fifty Shades, Latte, Ash Gray, Midnight, Twilight, Sandstone, Charcoal, Gemstone and more. Internal and external.</p><div class="tags"><span class="tag">Internal</span><span class="tag">External</span><span class="tag">Garage</span><span class="tag">Driveway</span></div><a class="sc-more" href="/epoxy-flake-floors/">Learn more →</a></div>
-    <div class="sc2 rv d1"><div class="sc-n">02</div><div class="sc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div><h3>Quartz & Metallic Coatings</h3><p>Quartz broadcast systems deliver a fine sandy texture with excellent grip. Metallic epoxy creates stunning poured glass interiors. Both available in a range of tones.</p><div class="tags"><span class="tag">Quartz</span><span class="tag">Metallic</span><span class="tag">Pool Surrounds</span><span class="tag">Alfresco</span></div><a class="sc-more" href="/metallic-epoxy/">Learn more →</a></div>
-    <div class="sc2 rv d2"><div class="sc-n">03</div><div class="sc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><h3>Solid Colour & Polished Concrete</h3><p>Solid colour epoxy systems for a sleek, uniform finish. Polished and honed concrete for a premium contemporary look on alfresco, commercial and residential floors.</p><div class="tags"><span class="tag">Solid Colour</span><span class="tag">Polished</span><span class="tag">Honed</span><span class="tag">Commercial</span></div><a class="sc-more" href="/grind-and-seal/">Learn more →</a></div>
-    <div class="sc2 rv"><div class="sc-n">04</div><div class="sc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><h3>Concrete Crack & Cancer Repair</h3><p>Structural and cosmetic crack repairs using polyurea injection. Concrete cancer (spalling) rectification on pillars, balconies and exposed structures. Waterproofing and joint repair included.</p><div class="tags"><span class="tag">Crack Repair</span><span class="tag">Concrete Cancer</span><span class="tag">Spalling</span><span class="tag">Waterproofing</span></div><a class="sc-more" href="/concrete-repairs/">Learn more →</a></div>
-    <div class="sc2 rv d1"><div class="sc-n">05</div><div class="sc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div><h3>Concrete Grinding & Prep</h3><p>Diamond grinding for surface preparation, levelling and trip hazard correction. Light to heavy profiles. Coating removal including single paint, multi coat and epoxy.</p><div class="tags"><span class="tag">Surface Prep</span><span class="tag">Levelling</span><span class="tag">Coating Removal</span></div><a class="sc-more" href="/grind-and-seal/">Learn more →</a></div>
-    <div class="sc2 rv d2"><div class="sc-n">06</div><div class="sc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>Sealants, Penetrating Seals & Commercial</h3><p>Hard sealants, AquaSeal and stone penetrating seals for driveways and pathways. Carparks, warehouse floors and strata with line marking and MVB systems.</p><div class="tags"><span class="tag">Sealants</span><span class="tag">Carpark</span><span class="tag">Strata</span><span class="tag">MVB</span></div><a class="sc-more" href="/concrete-sealing/">Learn more →</a></div>
+    <a class="sc2 svp rv" href="/epoxy-flake-floors/"><img class="sv-bg" src="/img/southport-garage-deep-agate-3-480.webp" srcset="/img/southport-garage-deep-agate-3-480.webp 480w, /img/southport-garage-deep-agate-3-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Double garage in deep agate flake, close up, Southport" loading="lazy" decoding="async"><div class="sc-n">01</div><h3>Epoxy Flake Systems</h3><p>Full broadcast flake epoxy in a wide colour range, Fifty Shades, Latte, Ash Gray, Midnight, Twilight, Sandstone, Charcoal, Gemstone and more. Internal and external.</p><div class="tags"><span class="tag">Internal</span><span class="tag">External</span><span class="tag">Garage</span><span class="tag">Driveway</span></div><span class="sc-more">Learn more →</span></a>
+    <a class="sc2 svp rv d1" href="/quote/?service=quartz"><img class="sv-bg" src="/img/strata-stairs-twilight-quartz-480.webp" srcset="/img/strata-stairs-twilight-quartz-480.webp 480w, /img/strata-stairs-twilight-quartz-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Strata staircase in twilight quartz" loading="lazy" decoding="async" style="object-position:center 60%"><div class="sc-n">02</div><h3>Quartz Coatings</h3><p>Quartz broadcast systems deliver a fine sandy texture with excellent grip. A favourite for pool surrounds, steps and alfresco areas.</p><div class="tags"><span class="tag">Quartz</span><span class="tag">Pool Surrounds</span><span class="tag">Steps</span><span class="tag">Alfresco</span></div><span class="sc-more">Get a quote →</span></a>
+    <a class="sc2 svp rv d2" href="/metallic-epoxy/"><img class="sv-bg" src="/img/metallic-closeup-480.webp" srcset="/img/metallic-closeup-480.webp 480w, /img/metallic-closeup-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Metallic epoxy close up" loading="lazy" decoding="async"><div class="sc-n">03</div><h3>Metallic Epoxy</h3><p>Metallic epoxy creates stunning poured glass interiors. No two floors are ever the same.</p><div class="tags"><span class="tag">Metallic</span><span class="tag">Interiors</span><span class="tag">Showroom Garages</span></div><span class="sc-more">Learn more →</span></a>
+    <a class="sc2 svp rv" href="/quote/"><img class="sv-bg" src="/img/burleigh-waters-workshop-480.webp" srcset="/img/burleigh-waters-workshop-480.webp 480w, /img/burleigh-waters-workshop-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Workshop floor in flat black epoxy with a glassy topcoat, Burleigh Waters" loading="lazy" decoding="async" style="object-position:center 72%"><div class="sc-n">04</div><h3>Solid Colour Epoxy</h3><p>Solid colour epoxy systems for a sleek, uniform finish in garages, workshops and commercial spaces.</p><div class="tags"><span class="tag">Solid Colour</span><span class="tag">Workshops</span><span class="tag">Commercial</span></div><span class="sc-more">Get a quote →</span></a>
+    <a class="sc2 svp rv d1" href="/grind-and-seal/"><img class="sv-bg" src="/img/orig-07-480.webp" srcset="/img/orig-07-480.webp 480w, /img/orig-07-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Polished concrete alfresco" loading="lazy" decoding="async" style="object-position:center 70%"><div class="sc-n">05</div><h3>Polished Concrete & Grind and Seal</h3><p>Polished concrete for a premium contemporary look, or grind and seal for the polished look without the polished price.</p><div class="tags"><span class="tag">Polished</span><span class="tag">Grind and Seal</span><span class="tag">Alfresco</span><span class="tag">Commercial</span></div><span class="sc-more">Learn more →</span></a>
+    <a class="sc2 svp rv d2" href="/concrete-sealing/"><img class="sv-bg" src="/img/hope-island-travertine-480.webp" srcset="/img/hope-island-travertine-480.webp 480w, /img/hope-island-travertine-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Driveway clean and seal on cobblestone travertine, brand new build, Hope Island" loading="lazy" decoding="async" style="object-position:center 70%"><div class="sc-n">06</div><h3>Concrete and Stone Sealing</h3><p>Tinted, clear, wet look and penetrating sealers for driveways, paths, pavers, natural stone and pool surrounds.</p><div class="tags"><span class="tag">Tinted</span><span class="tag">Clear</span><span class="tag">Wet Look</span><span class="tag">Stone and Pavers</span></div><span class="sc-more">Learn more →</span></a>
+    <a class="sc2 svp rv" href="/pressure-cleaning/"><img class="sv-bg" src="/img/pacific-pines-aggregate-480.webp" srcset="/img/pacific-pines-aggregate-480.webp 480w, /img/pacific-pines-aggregate-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Exposed aggregate driveway clean and seal, before on the left and after on the right, Pacific Pines" loading="lazy" decoding="async" style="object-position:center 65%"><div class="sc-n">07</div><h3>Pressure Cleaning</h3><p>Driveways, paths, patios and pool areas brought back to clean concrete. The right start before any sealer goes down.</p><div class="tags"><span class="tag">Driveways</span><span class="tag">Paths</span><span class="tag">Patios</span><span class="tag">Pool Areas</span></div><span class="sc-more">Learn more →</span></a>
+    <a class="sc2 svp rv d1" href="/concrete-repairs/"><img class="sv-bg" src="/img/dom-crack-repair-480.webp" srcset="/img/dom-crack-repair-480.webp 480w, /img/dom-crack-repair-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Dom on a polyurea crack repair" loading="lazy" decoding="async" style="object-position:center 35%"><div class="sc-n">08</div><h3>Concrete Crack & Cancer Repair</h3><p>Structural and cosmetic crack repairs using polyurea injection. Concrete cancer (spalling) rectification on pillars, balconies and exposed structures. Waterproofing and joint repair included.</p><div class="tags"><span class="tag">Crack Repair</span><span class="tag">Concrete Cancer</span><span class="tag">Spalling</span><span class="tag">Waterproofing</span></div><span class="sc-more">Learn more →</span></a>
+    <a class="sc2 svp rv d2" href="/grind-and-seal/"><img class="sv-bg" src="/img/grinder-prep-480.webp" srcset="/img/grinder-prep-480.webp 480w, /img/grinder-prep-900.webp 900w" sizes="(max-width:960px) 50vw, 33vw" alt="Diamond grinding prep on a new build" loading="lazy" decoding="async" style="object-position:center 60%"><div class="sc-n">09</div><h3>Concrete Grinding & Prep</h3><p>Diamond grinding for surface preparation, levelling and trip hazard correction. Light to heavy profiles. Coating removal including single paint, multi coat and epoxy.</p><div class="tags"><span class="tag">Surface Prep</span><span class="tag">Levelling</span><span class="tag">Coating Removal</span></div><span class="sc-more">Learn more →</span></a>
   </div>
-  <div class="sv-also rv">Also: <a href="/pressure-cleaning/">Pressure Cleaning</a><a href="/commercial-strata/">Commercial and Strata</a><a href="/concrete-sealing/">Tinted and Clear Sealing</a><a href="/garage-epoxy-flooring/">Garage Epoxy Flooring</a><a href="/driveway-sealing/">Driveway Sealing</a><a href="/pool-surrounds/">Pool Surrounds</a></div>
+  <div class="sv-also rv">Also: <a href="/commercial-strata/">Commercial and Strata</a><a href="/garage-epoxy-flooring/">Garage Epoxy Flooring</a><a href="/driveway-sealing/">Driveway Sealing</a><a href="/pool-surrounds/">Pool Surrounds</a></div>
 </section>
 
 <!-- GALLERY — 15 finished floors -->
@@ -435,6 +471,21 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
   <h2 class="st rv d1">RECENT <span class="t">PROJECTS</span></h2>
   <p class="ss rv d2">Every job is a reflection of the Poxit standard, clean lines, quality product, a finish that lasts.</p>
   <div class="gl-grid">
+
+    <!-- NEW 23 Dec -->
+    <div class="gi t rv"><div class="gi-inner"><img src="/img/drewvale-garage-deep-agate-1-900.webp" srcset="/img/drewvale-garage-deep-agate-1-480.webp 480w, /img/drewvale-garage-deep-agate-1-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" width="900" height="1200" decoding="async" alt="Double garage in Deep Agate natural stone epoxy flake with a matte finish and 100mm turn ups, Drewvale" loading="lazy"></div><div class="gi-ov"><div class="gc">Internal Flake</div><div class="gn">Deep Agate Natural Stone Flake, Matte, Drewvale</div></div></div>
+
+    <!-- NEW 23 Dec -->
+    <div class="gi w rv d1"><div class="gi-inner"><img src="/img/willowbank-pool-shale-grey-1-900.webp" srcset="/img/willowbank-pool-shale-grey-1-480.webp 480w, /img/willowbank-pool-shale-grey-1-900.webp 900w" sizes="(max-width:580px) 100vw, 50vw" width="900" height="837" decoding="async" alt="Pool surround in Shale Grey tinted seal with non slip, stone coping sealed in a wet look, Willowbank" loading="lazy" style="object-position:center 85%"></div><div class="gi-ov"><div class="gc">Tinted Seal</div><div class="gn">Shale Grey Tinted Seal, Pool Surround, Willowbank</div></div></div>
+
+    <!-- NEW 23 Dec -->
+    <div class="gi rv d2"><div class="gi-inner"><img src="/img/bundall-shopfront-tinted-seal-1-900.webp" srcset="/img/bundall-shopfront-tinted-seal-1-480.webp 480w, /img/bundall-shopfront-tinted-seal-1-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" width="900" height="1200" decoding="async" alt="Commercial front footpath in slate grey tinted seal with non slip, Bundall" loading="lazy"></div><div class="gi-ov"><div class="gc">Commercial</div><div class="gn">Slate Grey Tinted Seal, Shopfront, Bundall</div></div></div>
+
+    <!-- NEW 23 Dec -->
+    <div class="gi rv"><div class="gi-inner"><img src="/img/willowbank-pool-shale-grey-2-900.webp" srcset="/img/willowbank-pool-shale-grey-2-480.webp 480w, /img/willowbank-pool-shale-grey-2-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" width="900" height="1200" decoding="async" alt="Pool surround in Shale Grey tinted seal with non slip and flexible joints, Willowbank" loading="lazy"></div><div class="gi-ov"><div class="gc">Tinted Seal</div><div class="gn">Shale Grey, Non Slip, Willowbank</div></div></div>
+
+    <!-- NEW 23 Dec -->
+    <div class="gi w rv d1"><div class="gi-inner"><img src="/img/drewvale-garage-deep-agate-2-900.webp" srcset="/img/drewvale-garage-deep-agate-2-480.webp 480w, /img/drewvale-garage-deep-agate-2-900.webp 900w" sizes="(max-width:580px) 100vw, 50vw" width="900" height="1200" decoding="async" alt="Deep Agate natural stone epoxy flake garage floor up close, Drewvale" loading="lazy"></div><div class="gi-ov"><div class="gc">Internal Flake</div><div class="gn">Deep Agate Flake, Double Garage, Drewvale</div></div></div>
 
     <!-- 1. WIDE TALL — Southport deep agate double garage -->
     <div class="gi w t rv"><div class="gi-inner"><img src="/img/southport-garage-deep-agate-1-900.webp" srcset="/img/southport-garage-deep-agate-1-480.webp 480w, /img/southport-garage-deep-agate-1-900.webp 900w" sizes="(max-width:580px) 100vw, 50vw" width="900" height="1200" decoding="async" alt="Double garage in deep agate flake, Southport" loading="lazy"></div><div class="gi-ov"><div class="gc">Internal Flake</div><div class="gn">Deep Agate Flake, Double Garage, Southport</div></div></div>
@@ -480,21 +531,6 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
 
     <!-- 16. NEW — Travertine crazy pave pressure clean & seal -->
     <div class="gi rv"><div class="gi-inner"><img src="/img/orig-17-900.webp" srcset="/img/orig-17-480.webp 480w, /img/orig-17-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" width="1170" height="2532" decoding="async" alt="Travertine crazy pave pressure clean and seal" loading="lazy"></div><div class="gi-ov"><div class="gc">Penetrating Seal</div><div class="gn">Travertine Crazy Pave, Pressure Clean & Seal</div></div></div>
-
-    <!-- NEW 23 Dec -->
-    <div class="gi t rv"><div class="gi-inner"><img src="/img/drewvale-garage-deep-agate-1-900.webp" srcset="/img/drewvale-garage-deep-agate-1-480.webp 480w, /img/drewvale-garage-deep-agate-1-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" width="900" height="1200" decoding="async" alt="Double garage in Deep Agate natural stone epoxy flake with a matte finish and 100mm turn ups, Drewvale" loading="lazy"></div><div class="gi-ov"><div class="gc">Internal Flake</div><div class="gn">Deep Agate Natural Stone Flake, Matte, Drewvale</div></div></div>
-
-    <!-- NEW 23 Dec -->
-    <div class="gi w rv d1"><div class="gi-inner"><img src="/img/willowbank-pool-shale-grey-1-900.webp" srcset="/img/willowbank-pool-shale-grey-1-480.webp 480w, /img/willowbank-pool-shale-grey-1-900.webp 900w" sizes="(max-width:580px) 100vw, 50vw" width="900" height="837" decoding="async" alt="Pool surround in Shale Grey tinted seal with non slip, stone coping sealed in a wet look, Willowbank" loading="lazy" style="object-position:center 85%"></div><div class="gi-ov"><div class="gc">Tinted Seal</div><div class="gn">Shale Grey Tinted Seal, Pool Surround, Willowbank</div></div></div>
-
-    <!-- NEW 23 Dec -->
-    <div class="gi rv d2"><div class="gi-inner"><img src="/img/bundall-shopfront-tinted-seal-1-900.webp" srcset="/img/bundall-shopfront-tinted-seal-1-480.webp 480w, /img/bundall-shopfront-tinted-seal-1-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" width="900" height="1200" decoding="async" alt="Commercial front footpath in slate grey tinted seal with non slip, Bundall" loading="lazy"></div><div class="gi-ov"><div class="gc">Commercial</div><div class="gn">Slate Grey Tinted Seal, Shopfront, Bundall</div></div></div>
-
-    <!-- NEW 23 Dec -->
-    <div class="gi rv"><div class="gi-inner"><img src="/img/willowbank-pool-shale-grey-2-900.webp" srcset="/img/willowbank-pool-shale-grey-2-480.webp 480w, /img/willowbank-pool-shale-grey-2-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" width="900" height="1200" decoding="async" alt="Pool surround in Shale Grey tinted seal with non slip and flexible joints, Willowbank" loading="lazy"></div><div class="gi-ov"><div class="gc">Tinted Seal</div><div class="gn">Shale Grey, Non Slip, Willowbank</div></div></div>
-
-    <!-- NEW 23 Dec -->
-    <div class="gi w rv d1"><div class="gi-inner"><img src="/img/drewvale-garage-deep-agate-2-900.webp" srcset="/img/drewvale-garage-deep-agate-2-480.webp 480w, /img/drewvale-garage-deep-agate-2-900.webp 900w" sizes="(max-width:580px) 100vw, 50vw" width="900" height="1200" decoding="async" alt="Deep Agate natural stone epoxy flake garage floor up close, Drewvale" loading="lazy"></div><div class="gi-ov"><div class="gc">Internal Flake</div><div class="gn">Deep Agate Flake, Double Garage, Drewvale</div></div></div>
 
   </div>
   <div class="more-row rv"><a href="/our-work/" class="btn btn-t">See All Our Work →</a></div>
@@ -546,15 +582,12 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
     <div class="pc ft rv">
       <div class="pc-badge">Most Popular</div>
       <div class="pc-name">Epoxy Finishes</div>
-      <div class="pc-from">From $75</div>
+      <div class="pc-from">From $65</div>
       <div class="pc-note">per m² + GST · solid colour, flake and quartz</div>
       <ul class="pc-items">
         <li>Garages, patios, driveways and pool areas</li>
         <li>Full diamond grind prep on every floor</li>
         <li>Moisture tested before we coat</li>
-        <li>5 year warranty, 10 year upgrade available</li>
-        <li>Garage done in 2 days or $600 back</li>
-        <li>Fixed written quote on every job</li>
       </ul>
       <a href="/epoxy-flake-floors/" class="btn btn-t btn-full">See Epoxy Floors</a>
     </div>
@@ -566,8 +599,6 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
         <li>Poured glass look for interiors and showroom garages</li>
         <li>Colours chosen with Dom on site</li>
         <li>Full diamond grind prep and moisture test</li>
-        <li>5 year warranty, 10 year upgrade available</li>
-        <li>Fixed written quote on every job</li>
       </ul>
       <a href="/quote/?service=metallic" class="btn btn-g btn-full">Request a Quote</a>
     </div>
@@ -579,8 +610,6 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
         <li>Driveways, paths, pavers and pool surrounds</li>
         <li>Tinted or clear finish</li>
         <li>Pressure clean before sealing available</li>
-        <li>Residential, strata and commercial</li>
-        <li>Fixed written quote on every job</li>
       </ul>
       <a href="/concrete-sealing/" class="btn btn-g btn-full">See Sealing</a>
     </div>
@@ -597,9 +626,9 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
 <fieldset id="c-size-wrap"><legend>2. Roughly how big?</legend>
 <div class="opts" id="c-presets"><label><input type="radio" name="preset" value="20">Single garage, about 20 m²</label><label><input type="radio" name="preset" value="36" checked>Double garage, about 36 m²</label><label><input type="radio" name="preset" value="54">Triple garage, about 54 m²</label><label><input type="radio" name="preset" value="custom">I know my size</label></div>
 <label for="c-area" style="margin-top:12px">Size in m²</label><input type="number" id="c-area" min="1" max="5000" value="36" inputmode="numeric"></fieldset>
-<div class="result" aria-live="polite"><span id="c-lead">Most double garages land between</span> <strong id="c-out">$3,570 and $5,030</strong> <span class="small" id="c-gst">including GST</span></div>
-<a class="btn btn-main" id="c-go" href="/quote/" style="width:100%;justify-content:center;padding:20px;font-size:.95rem">Get my exact quote →</a>
-<p class="talk">Prefer to talk? Call Dom on <a href="tel:+61478495995">0478 495 995</a></p>
+<div class="result" aria-live="polite"><span id="c-lead">Most double garages land between</span> <strong id="c-out">$2,580 and $5,550</strong> <span class="small" id="c-gst">including GST</span></div>
+<a class="btn btn-main" id="c-go" href="tel:+61478495995" style="width:100%;justify-content:center;padding:20px;font-size:.95rem">Get my exact quote →</a>
+<p class="talk">This calls Dom on 0478 495 995. He comes out, measures up and gives you a fixed price. Prefer to type? <a id="c-form" href="/quote/">Use the quote form</a></p>
 </form></div></div>
 </section>
 
@@ -614,9 +643,9 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
     <div class="cc rv d2"><div class="cc-name">Elite</div><div class="cc-price">On Request</div><div class="cc-note">Priced with your floor quote · full premium system</div><ul class="cc-feats"><li>Everything in Pro</li><li>Annual topcoat refresh included</li><li>Extended delamination warranty</li><li>Premium product tier locked in</li><li>First priority booking, every time</li></ul><a href="/quote/" class="btn btn-g btn-full">Enquire</a></div>
   </div>
   <div class="rw-strip rv">
-    <div class="ri"><div class="rn">1% Back</div><div class="rt">Rewards Points on every dollar of labour spend. 10 points = $1 credit on future jobs.</div></div>
-    <div class="ri"><div class="rn">250 pts</div><div class="rt">Referral bonus when you send a friend our way and they book with Poxit.</div></div>
-    <div class="ri"><div class="rn">500 pts</div><div class="rt">Milestone bonus when you hit $1,000 in labour spend in a calendar year.</div></div>
+    <div class="ri"><div class="rn">1% Back</div><div class="rt">Care Plan members earn Rewards Points on every dollar spent on select items. 10 points = $1 credit on future jobs.</div></div>
+    <div class="ri"><div class="rn">250 pts</div><div class="rt">Care Plan referral bonus when you send a friend our way and they book with Poxit.</div></div>
+    <div class="ri"><div class="rn">500 pts</div><div class="rt">Care Plan milestone bonus when you spend $1,000 on select items in a calendar year. Terms apply.</div></div>
   </div>
 </section>
 
@@ -626,10 +655,10 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
   <h2 class="st rv d1">OUR <span class="t">PROCESS</span></h2>
   <p class="ss rv d2">No guesswork. No surprises. A clean professional process from first call to final handover.</p>
   <div class="ps">
-    <div class="step rv"><div class="step-n">01</div><h3>Free Quote & Site Visit</h3><p>We come to you, assess the slab, check for moisture and map out exactly what's needed. Same day response guaranteed.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
-    <div class="step rv d1"><div class="step-n">02</div><h3>Written Quote, No Surprises</h3><p>Full itemised quote covering prep, repairs, products and timelines. Your deposit locks in your booking.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
-    <div class="step rv d2"><div class="step-n">03</div><h3>Prep, Grinding & Repairs</h3><p>Diamond grinding, crack routing, spalling repairs and MVB where required. Every substrate issue fixed before coating goes down.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
-    <div class="step rv d3"><div class="step-n">04</div><h3>Coating & Handover</h3><p>System applied to spec. You receive curing instructions, warranty documentation and product data sheets. Balance due on completion.</p></div>
+    <div class="step rv"><img class="step-ph" src="/img/pacific-pines-pool-joints-480.webp" srcset="/img/pacific-pines-pool-joints-480.webp 480w, /img/pacific-pines-pool-joints-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Pool area during prep, setting out the silicone joints, Pacific Pines" loading="lazy" decoding="async"><div class="step-n">01</div><h3>Free Quote & Site Visit</h3><p>We come to you, assess the slab, check for moisture and map out exactly what's needed.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
+    <div class="step rv d1"><img class="step-ph" src="/img/tier-classic-480.webp" srcset="/img/tier-classic-480.webp 480w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Flake epoxy finish close up" loading="lazy" decoding="async"><div class="step-n">02</div><h3>Written Quote, No Surprises</h3><p>Full itemised quote covering prep, repairs, products and timelines. Your deposit locks in your booking.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
+    <div class="step rv d2"><img class="step-ph" src="/img/carrara-grind-process-480.webp" srcset="/img/carrara-grind-process-480.webp 480w, /img/carrara-grind-process-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Grind and seal in progress, before the sealer goes on, Carrara" loading="lazy" decoding="async"><div class="step-n">03</div><h3>Prep, Grinding & Repairs</h3><p>Diamond grinding, crack routing, spalling repairs and MVB where required. Every substrate issue fixed before coating goes down.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
+    <div class="step rv d3"><img class="step-ph" src="/img/garage-fifty-shades-double-480.webp" srcset="/img/garage-fifty-shades-double-480.webp 480w, /img/garage-fifty-shades-double-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Double garage in Fifty Shades flake" loading="lazy" decoding="async"><div class="step-n">04</div><h3>Coating & Handover</h3><p>System applied to spec. You receive curing instructions, warranty documentation and product data sheets. Balance due on completion.</p></div>
   </div>
 </section>
 
@@ -641,9 +670,9 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
       <h2 class="st rv d1">BUILT ON <span class="t">RESULTS</span></h2>
       <p class="ss rv d2" style="margin-bottom:36px">Concrete coatings and restoration is all we do, and we do it at a level most operators can't match. No shortcuts, no unskilled labour, no compromises on product.</p>
       <div class="why-feats">
-        <div class="wi rv"><div class="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h4>5 Year Epoxy Floor Warranty</h4><p>Every epoxy floor comes with a 5 year warranty as standard, with a 10 year upgrade on internal epoxy floors. Fully insured on every job. <a href="/warranty/" style="color:var(--T)">See warranty terms</a></p></div></div>
-        <div class="wi rv d1"><div class="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><h4>Garage Done in 2 Days or $600 Back</h4><p>Every enquiry gets a same day response. Epoxy flake garages up to 50 m² are done in two working days from start, or you get $600 off your final invoice. <a href="/warranty/#guarantee" style="color:var(--T)">Terms apply</a></p></div></div>
-        <div class="wi rv d2"><div class="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><h4>Specialist, Not Generalist</h4><p>Concrete coatings and repair is all we do. That focus means every job gets our full technical knowledge and attention to detail.</p></div></div>
+        <div class="wi rv"><div class="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h4>Commercial Grade Products</h4><p>Commercial grade epoxy systems and topcoats on every floor, whether it is a home garage or a workshop.</p></div></div>
+        <div class="wi rv d1"><div class="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><h4>Real Jobs, Real Photos</h4><p>Every photo on this site is our own work on a real job. No stock photos. <a href="/our-work/" style="color:var(--T)">See our work</a></p></div></div>
+        <div class="wi rv d2"><div class="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><h4>Specialist, Not Generalist</h4><p>One trade, done properly. Every job gets our full technical knowledge and attention to detail.</p></div></div>
         <div class="wi rv d3"><div class="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Gold Coast & SE QLD Based</h4><p>Based on the Gold Coast. Free travel within 25km. Servicing Gold Coast, Brisbane and SE QLD.</p></div></div>
       </div>
     </div>
@@ -680,7 +709,7 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
   <p class="ss rv d2">Same day response guaranteed. Four quick steps and we'll call you back to book your free site visit.</p>
   <div class="ct-grid">
     <div class="rv">
-      <div class="cd"><div class="cd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.84 2 2 0 012 .67h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.49A16 16 0 0015.51 17.9l1.19-1.19a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="cd-lbl">Phone</div><a href="tel:0478495995" class="cd-val" style="color:inherit">0478 495 995</a><div class="cd-sub">Same day response</div></div></div>
+      <div class="cd"><div class="cd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.84 2 2 0 012 .67h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.49A16 16 0 0015.51 17.9l1.19-1.19a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="cd-lbl">Phone</div><a href="tel:0478495995" class="cd-val" style="color:inherit">0478 495 995</a><div class="cd-sub">Call or text Dom</div></div></div>
       <div class="cd"><div class="cd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cd-lbl">Email</div><a href="mailto:dominic@poxitflooring.com.au" class="cd-val" style="color:inherit">dominic@poxitflooring.com.au</a><div class="cd-sub">Usually reply within a few hours</div></div></div>
       <div class="cd"><div class="cd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cd-lbl">Location</div><div class="cd-val">Gold Coast, QLD</div><div class="cd-sub">Free travel within 25km</div></div></div>
       <div class="cd"><div class="cd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div><div class="cd-lbl">ABN</div><div class="cd-val">23 702 727 535</div><div class="cd-sub">Poxit Flooring Pty Ltd · ACN 702 727 535</div></div></div>
@@ -716,21 +745,11 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
   </div>
 </section>
 
-<div class="cta-band">
-  <div class="ey">Ready to Start?</div>
-  <h2>GET YOUR<br>FREE QUOTE<br>TODAY</h2>
-  <p>Same day response guaranteed. We'll visit, assess your slab and give you a full written quote with zero obligation.</p>
-  <div class="cta-btns">
-    <a href="tel:0478495995" class="btn btn-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:15px;height:15px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.84 2 2 0 012 .67h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.49A16 16 0 0015.51 17.9l1.19-1.19a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>0478 495 995</a>
-    <a href="/quote/" class="btn btn-gd">Get a Free Quote →</a>
-  </div>
-</div>
-
 <footer>
   <div class="fg-grid">
     <div>
       <div class="fb-logo">POXIT <span>FLOORING</span></div>
-      <div class="fb-tag">Gold Coast QLD. Concrete Repair and Coating Specialists. Epoxy flake, quartz, metallic, grind and seal, crack repair and sealing. Garages done in 2 days or $600 back.</div>
+      <div class="fb-tag">Gold Coast QLD. Concrete Repair and Coating Specialists. Epoxy flake, quartz, metallic, grind and seal, crack repair and sealing.</div>
       <div class="fb-ct">
         <a href="tel:0478495995"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.84 2 2 0 012 .67h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.49A16 16 0 0015.51 17.9l1.19-1.19a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>0478 495 995</a>
         <a href="mailto:dominic@poxitflooring.com.au"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>dominic@poxitflooring.com.au</a>
@@ -743,7 +762,7 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
   </div>
   <div class="ft-btm">
     <p>© <span class="yr">2026</span> Poxit Flooring Pty Ltd, Dominic Amsteins. All rights reserved.</p>
-    <p>ABN 23 702 727 535 · ACN 702 727 535 · 5 Year Epoxy Floor Warranty · Gold Coast QLD</p>
+    <p>ABN 23 702 727 535 · ACN 702 727 535 · Gold Coast QLD</p>
   </div>
 </footer>
 <a href="tel:0478495995" id="sticky-call" style="display:none;position:fixed;bottom:24px;right:20px;z-index:997;background:#0ABAB5;color:#0A0A0A;width:58px;height:58px;border-radius:50%;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(10,186,181,.5);transition:transform .2s" aria-label="Call Poxit Flooring">

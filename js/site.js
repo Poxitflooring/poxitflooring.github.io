@@ -65,7 +65,7 @@ var POXIT = {
 
   // ---------- Ballpark calculator (shows a total range only, never rates) ----------
   var CALC = {
-    epoxy:    { rate: 90, min: 1800, spread: 1.41, presets: true, quote: "Epoxy flake floor" },
+    epoxy:    { rate: 65, high: 140, min: 1800, spread: 1, presets: true, quote: "Epoxy flake floor" },
     grind:    { rate: 85, min: 450, spread: 1.41, quote: "Grind and seal" },
     sealing:  { rate: 20, high: 35, min: 300, spread: 1.1, quote: "Tinted or clear sealing" },
     pressure: { pressure: true, min: 250, spread: 1.25, quote: "Pressure cleaning" },
@@ -99,7 +99,7 @@ var POXIT = {
         $("c-gst").textContent = "including GST";
         q.set("area", String(a)); q.set("est", money(lo) + " to " + money(hi) + " incl GST");
       }
-      $("c-go").href = "/quote/?" + q.toString();
+      var cf = $("c-form"); if (cf) cf.href = "/quote/?" + q.toString();
     };
     calc.addEventListener("input", function (e) {
       if (e.target.name === "preset") {
