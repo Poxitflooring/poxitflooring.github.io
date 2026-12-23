@@ -374,6 +374,8 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
 
 /* round 3, 23 Dec: square before and after halves, phone show more, Care Plan teaser */
 .ba-half{aspect-ratio:1/1}
+/* 24 Dec: Dom's own process photos, shown a little taller than the stand ins were */
+.step-ph{height:190px}.ps .step-arr{top:236px}
 .ba-more-row{display:none;margin-top:18px}
 .cp-t{display:grid;grid-template-columns:minmax(210px,.8fr) 2.4fr minmax(230px,.9fr);gap:3px;margin-top:44px}
 .cp-t>div{background:var(--G2);padding:32px 30px}
@@ -386,12 +388,13 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
 .cp-plans p{font-size:.82rem;line-height:1.6;color:#aaa}
 .cp-go{display:flex;flex-direction:column;justify-content:center;gap:12px}
 .cp-go p{font-size:.74rem;line-height:1.55;color:var(--M)}
-@media(max-width:960px){.cp-t{grid-template-columns:1fr 1fr}.cp-plans{grid-column:1/-1;order:3}}
+@media(max-width:960px){.cp-t{grid-template-columns:1fr 1fr}.cp-plans{grid-column:1/-1;order:3}.step-ph{height:220px}}
 @media(max-width:580px){
 .ba-grid:not(.all)>div:nth-child(n+7){display:none}
 .ba-more-row{display:block}.ba-grid.all+.ba-more-row{display:none}.ba-more-row .btn{width:100%;justify-content:center}
 .ba-cap{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px}
 .cp-t{grid-template-columns:1fr;margin-top:30px}.cp-t>div{padding:24px 22px}
+.step-ph{height:200px}
 .cp-plans{grid-template-columns:1fr;gap:16px;order:0}.cp-from .v{font-size:3.1rem}
 }
 </style>
@@ -724,10 +727,10 @@ figure.ph figcaption{padding:12px 16px;font-size:.74rem;letter-spacing:.06em;col
   <h2 class="st rv d1">OUR <span class="t">PROCESS</span></h2>
   <p class="ss rv d2">No guesswork. No surprises. A clean professional process from first call to final handover.</p>
   <div class="ps">
-    <div class="step rv"><img class="step-ph" src="/img/pacific-pines-pool-joints-480.webp" srcset="/img/pacific-pines-pool-joints-480.webp 480w, /img/pacific-pines-pool-joints-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Pool area during prep, setting out the silicone joints, Pacific Pines" loading="lazy" decoding="async"><div class="step-n">01</div><h3>Free Quote & Site Visit</h3><p>We come to you, assess the slab, check for moisture and map out exactly what's needed.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
-    <div class="step rv d1"><img class="step-ph" src="/img/tier-classic-480.webp" srcset="/img/tier-classic-480.webp 480w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Flake epoxy finish close up" loading="lazy" decoding="async"><div class="step-n">02</div><h3>Written Quote, No Surprises</h3><p>Full itemised quote covering prep, repairs, products and timelines. Your deposit locks in your booking.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
-    <div class="step rv d2"><img class="step-ph" src="/img/carrara-grind-process-480.webp" srcset="/img/carrara-grind-process-480.webp 480w, /img/carrara-grind-process-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Grind and seal in progress, before the sealer goes on, Carrara" loading="lazy" decoding="async"><div class="step-n">03</div><h3>Prep, Grinding & Repairs</h3><p>Diamond grinding, crack routing, spalling repairs and MVB where required. Every substrate issue fixed before coating goes down.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
-    <div class="step rv d3"><img class="step-ph" src="/img/garage-fifty-shades-double-480.webp" srcset="/img/garage-fifty-shades-double-480.webp 480w, /img/garage-fifty-shades-double-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Double garage in Fifty Shades flake" loading="lazy" decoding="async"><div class="step-n">04</div><h3>Coating & Handover</h3><p>System applied to spec. You receive curing instructions, warranty documentation and product data sheets. Balance due on completion.</p></div>
+    <div class="step rv"><img class="step-ph" src="/img/process-1-site-visit-480.webp" srcset="/img/process-1-site-visit-480.webp 480w, /img/process-1-site-visit-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Dom from Poxit Flooring on a free site visit, talking a client through the job" loading="lazy" decoding="async" style="object-position:center 25%"><div class="step-n">01</div><h3>Free Quote & Site Visit</h3><p>We come to you, assess the slab, check for moisture and map out exactly what's needed.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
+    <div class="step rv d1"><img class="step-ph" src="/img/process-2-written-quote-480.webp" srcset="/img/process-2-written-quote-480.webp 480w, /img/process-2-written-quote-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Poxit Flooring written quote and scope of works on a bench with a pen" loading="lazy" decoding="async" style="object-position:center 70%"><div class="step-n">02</div><h3>Written Quote, No Surprises</h3><p>Full itemised quote covering prep, repairs, products and timelines. Your deposit locks in your booking.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
+    <div class="step rv d2"><img class="step-ph" src="/img/process-3-grinding-480.webp" srcset="/img/process-3-grinding-480.webp 480w, /img/process-3-grinding-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Dom from Poxit Flooring diamond grinding a concrete floor with the dust hose attached" loading="lazy" decoding="async" style="object-position:center 45%"><div class="step-n">03</div><h3>Prep, Grinding & Repairs</h3><p>Diamond grinding, crack routing, spalling repairs and MVB where required. Every substrate issue fixed before coating goes down.</p><div class="step-arr"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div>
+    <div class="step rv d3"><img class="step-ph" src="/img/process-4-coating-480.webp" srcset="/img/process-4-coating-480.webp 480w, /img/process-4-coating-900.webp 900w" sizes="(max-width:580px) 100vw, (max-width:960px) 50vw, 25vw" alt="Dom from Poxit Flooring rolling a coating across a floor" loading="lazy" decoding="async" style="object-position:center 40%"><div class="step-n">04</div><h3>Coating & Handover</h3><p>System applied to spec. You receive curing instructions, warranty documentation and product data sheets. Balance due on completion.</p></div>
   </div>
 </section>
 
